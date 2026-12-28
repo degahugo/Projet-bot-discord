@@ -1,4 +1,12 @@
 services:
+  nginx :
+      image: nginx:alpine
+      ports:
+        - "80:80"
+      volumes:
+        - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      extra_hosts:
+        - "host.docker.internal:host-gateway"
   postgres:
     image: postgres:17
     container_name: bot-postgres
