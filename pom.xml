@@ -27,6 +27,8 @@
         <!-- Micro-services (chacun déployé séparément) -->
         <module>services/bot-api</module>
         <module>services/discord-bot</module>
+        <module>services/bot-ai</module>
+
     </modules>
 
     <properties>

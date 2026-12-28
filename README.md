@@ -66,10 +66,19 @@
 #### Démarrage complet (deux terminaux)
 Lancer d'abord l'API, puis le bot :
 ```shell script
+#Lancement de lm studio 
+lms server start
+#changement du modele en local
+lms load prism-ml/bonsai-27b
+# Terminal 0 
+docker compose up -d
 # Terminal 1
 ./mvnw quarkus:dev -pl services/bot-api
 # Terminal 2
-./mvnw quarkus:dev -pl services/discord-bot
+./mvnw quarkus:dev -pl services/discord-bot /  ./mvnw quarkus:dev -pl services/discord-bot -Ddebug=false
+# Terminal 3
+./mvnw quarkus:dev -pl services/bot-ai  /      ./mvnw quarkus:dev -pl services/bot-ai -Ddebug=false
+
 ```
 
 Variables d'environnement utiles :
@@ -82,10 +91,11 @@ Variables d'environnement utiles :
 
 ### Commandes Discord
 
-| Commande | Effet |
-| --- | --- |
-| `!ping` | Répond `pong!` |
+| Commande | Effet                                 |
+| --- |---------------------------------------|
+| `!ping` | Répond `pong!`                        |
 | `!roles` | Affiche les rôles stockés dans bot-api |
+| `!ask` | Pose une question au bot AI           |
 
 ### Tester l'API à la main
 

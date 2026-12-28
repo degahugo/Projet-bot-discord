@@ -1,0 +1,27 @@
+---
+openapi: 3.1.0
+tags:
+- name: Assistant
+  description: Agents IA du bot
+paths:
+  /api/v1/agents/assistant:
+    post:
+      tags:
+      - Assistant
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+      summary: Assistant
+info:
+  title: bot-ai API
+  version: 1.0.0-SNAPSHOT
