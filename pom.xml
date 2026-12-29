@@ -28,6 +28,9 @@
         <module>services/bot-api</module>
         <module>services/discord-bot</module>
         <module>services/bot-ai</module>
+        <module>services/ocr</module>
+        <module>services/translation</module>
+        <module>services/render</module>
 
     </modules>
 
