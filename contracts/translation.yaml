@@ -1,0 +1,57 @@
+---
+openapi: 3.1.0
+components:
+  schemas:
+    TextItem:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+    TranslationRequest:
+      type: object
+      properties:
+        targetLanguage:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TextItem"
+    TranslationResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TextItem"
+paths:
+  /api/v1/translations:
+    post:
+      operationId: translate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranslationRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranslationResponse"
+        "400":
+          description: Bad Request
+      summary: Translate
+      tags:
+      - Translation Resource
+info:
+  title: translation-service API
+  version: 1.0.0-SNAPSHOT
+servers:
+- url: http://localhost:8084
+  description: Auto generated value
+- url: http://0.0.0.0:8084
+  description: Auto generated value

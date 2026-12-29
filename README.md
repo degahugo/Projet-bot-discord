@@ -75,9 +75,11 @@ docker compose up -d
 # Terminal 1
 ./mvnw quarkus:dev -pl services/bot-api
 # Terminal 2
-./mvnw quarkus:dev -pl services/discord-bot /  ./mvnw quarkus:dev -pl services/discord-bot -Ddebug=false
+./mvnw quarkus:dev -pl services/discord-bot     /  ./mvnw quarkus:dev -pl services/discord-bot -Ddebug=false
 # Terminal 3
-./mvnw quarkus:dev -pl services/bot-ai  /      ./mvnw quarkus:dev -pl services/bot-ai -Ddebug=false
+./mvnw quarkus:dev -pl services/bot-ai          /      ./mvnw quarkus:dev -pl services/bot-ai -Ddebug=false
+#Terminal 4
+./mvnw quarkus:dev -pl services/translation
 
 ```
 
@@ -133,7 +135,15 @@ curl -X POST http://localhost:8080/api/v1/roles -H 'Content-Type: application/js
  
 # Supprimer un rôle (204, ou 404 s'il n'existe pas)
 curl -X DELETE http://localhost:8080/api/v1/roles/Admin
+
+#Tester le service de traduction seul 
+curl -X POST http://localhost:8084/api/v1/translations -H "Content-Type: application/json" \
+  -d '{"targetLanguage":"kr","items":[{"id":"b1","text":"Hello"},{"id":"b2","text":"Good night"}]}'
+
 ```
+
+
+
 
 Mêmes routes pour `/api/v1/channels` et `/api/v1/guild`.
 
