@@ -89,6 +89,28 @@ Variables d'environnement utiles :
 | `BOT_API_URL` | discord-bot | URL de bot-api | `http://localhost:8080` |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | bot-api | Base PostgreSQL (profil prod) | `jdbc:postgresql://localhost:5432/bot`, `bot`, `bot` |
 
+### Reverse proxy (nginx)
+
+Nginx est le point d'entrée des API : `http://localhost` (port 80). Configuration : `nginx/nginx.conf`.
+
+| Route | Service |
+| --- | --- |
+| `/api/v1/agents/...` | bot-ai (port 8082) |
+| `/api/...` | bot-api (port 8080) |
+
+```shell script
+# Lister les rôles (bot-api)
+curl http://localhost/api/v1/roles
+
+# Poser une question à l'assistant (bot-ai)
+curl -X POST http://localhost/api/v1/agents/assistant -H 'Content-Type: text/plain' -d 'Quels sont les roles disponibles ?'
+
+# Appliquer une modification de nginx.conf
+docker compose restart nginx
+```
+
+Une erreur `502` signifie que le service demandé n'est pas démarré.
+
 ### Commandes Discord
 
 | Commande | Effet                                 |

@@ -1,6 +1,7 @@
 services:
   nginx :
       image: nginx:alpine
+      container_name: bot-nginx
       ports:
         - "80:80"
       volumes:

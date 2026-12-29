@@ -7,6 +7,7 @@
   "paths" : {
     "/api/v1/agents/assistant" : {
       "post" : {
+        "operationId" : "askAssistant",
         "tags" : [ "Assistant" ],
         "requestBody" : {
           "content" : {

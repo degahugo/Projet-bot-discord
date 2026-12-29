@@ -29,6 +29,7 @@ public class OutilsBot {
         try {
             return botApi.listerRoles();
         } catch (Exception e) {
+            io.quarkus.logging.Log.error("Appel à bot-api échoué", e);
             return "Erreur : bot-api est injoignable.";   // ne jamais laisser une exception remonter au LLM
         }
     }
